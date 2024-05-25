@@ -1,9 +1,9 @@
 **TODO**
 
-# Viewing changed files
+## Viewing changed files
 
-# Testing changes locally
+## Testing changes locally
 
-# Requesting changes
+## Requesting changes
 
-# Approving
+## Approving

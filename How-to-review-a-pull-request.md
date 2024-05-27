@@ -42,6 +42,54 @@ Once you are done, select "Submit review" to publish it. Thank you!
 
 ## Testing changes locally
 
+Some changes are more complex and will require testing before they can be merged. These pull requests will have the `S-Needs-Testing` label. [Click here](https://github.com/BotsBurgh/BOTSBURGH-FTC-2024-25/pulls?q=is%3Apr+is%3Aopen+label%3AS-Needs-Testing) to view just these PRs!
+
+Once you have found a PR, there are a few ways to test it. When in doubt, go down the list:
+
+1. Checkout the changes in Android Studio
+2. Sync and build the project
+3. Load the code on the robot
+
+### Checkout the changes
+
+The first step in testing is to checkout the changes locally on your computer. The easiest method is by copying the name of the branch and running `git checkout`.
+
+First, open up the pull request and copy the branch name to your clipboard using the highlighted button below.
+
+<img width="802" src="https://github.com/BotsBurgh/BOTSBURGH-FTC-2024-25/assets/59022059/91fb4bd1-5c09-489f-a36d-3738982a9a03">
+
+Next, open up Android Studio and create a new terminal.
+
+<img width="507" src="https://github.com/BotsBurgh/BOTSBURGH-FTC-2024-25/assets/59022059/e3eca12b-2376-41a0-8840-172749067c44">
+
+Before you can download the changes locally, you need to ensure you have a clean workspace. Run the following commands in the terminal:
+
+```shell
+# This puts all of your current changes into the stash.
+# If you want to recover them in the future, run `git stash pop`!
+git stash push
+
+# Next, we switch to the main branch.
+git switch main
+
+# Now we download all of the latest changes for the main branch.
+# This does not download the changes from the pull request, but is instead a good habit so you have up-to-date code.
+git pull
+```
+
+Now, all of your current changes should be safely stashed away and you are up-to-date with the Github repository. You can now finally checkout the pull request.
+
+```shell
+# Replace `BRANCH_NAME` with the name you copied earlier!
+git checkout BRANCH_NAME
+```
+
+Congrats! You should now have all of the changes as described by the pull request.
+
+### Building the project
+
+### Running the code on the robot
+
 ## Requesting changes
 
 ## Approving

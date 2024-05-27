@@ -101,7 +101,3 @@ If the build passed, it will say `BUILD SUCCESSFUL` in the output. If it does no
 ### Running the code on the robot
 
 **TODO**
-
-## Requesting changes
-
-## Approving

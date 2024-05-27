@@ -88,7 +88,19 @@ Congrats! You should now have all of the changes as described by the pull reques
 
 ### Building the project
 
+Now that you have the code, you need to build it locally. Click the icon highlighted below to run a Gradle Sync, which updates any configuration and downloads new dependencies.
+
+<img width="1552" src="https://github.com/BotsBurgh/BOTSBURGH-FTC-2024-25/assets/59022059/65898474-f929-45de-b700-21780eef0182">
+
+Once that finishes, select the "TeamCode" configuration and click the build button to build the project.
+
+<img width="1552" alt="Untitled" src="https://github.com/BotsBurgh/BOTSBURGH-FTC-2024-25/assets/59022059/a499a1a7-31cb-4593-8f0e-0d2b1a3866cc">
+
+If the build passed, it will say `BUILD SUCCESSFUL` in the output. If it does not, then consider reading through the error message and commenting about it when you review the pull request.
+
 ### Running the code on the robot
+
+**TODO**
 
 ## Requesting changes
 

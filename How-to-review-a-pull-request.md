@@ -20,7 +20,7 @@ This will show you a list of all files changed, in a format known as a diff (or 
 
 In the above example, the text `4.2` on line 3 was removed and replaced with `6.4`. Additionally, the date the file was last modified was added on line 1.
 
-If one of the changes doesn't look right, hover over it and click the blue plus to add a comment.
+Your job is to look for improvements and issues with the changes. If a piece of code can be improved or if one of the changes doesn't look right, hover over it and click the blue plus to add a comment.
 
 <img width="540" src="https://github.com/BotsBurgh/BOTSBURGH-FTC-2024-25/assets/59022059/c4bcab7c-7f49-48f2-b288-ed688a889558">
 

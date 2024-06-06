@@ -54,6 +54,20 @@ Once that finishes, select the "TeamCode" configuration and click the build butt
 
 If the build passed, it will say `BUILD SUCCESSFUL` in the output. If it does not, then consider reading through the error message and commenting about it when you review the pull request.
 
+## Running unit tests
+
+First, open up the Gradle tab on the right side of Android studio and click the "Execute Gradle Task" button.
+
+<img width="1552" src="https://github.com/BotsBurgh/BOTSBURGH-FTC-2024-25/assets/59022059/5ea3d4a2-d054-476d-96ff-b91cc8ea2a75">
+
+Next, type in `testDebugUnitTest` into the text box and hit enter.
+
+<img width="716" src="https://github.com/BotsBurgh/BOTSBURGH-FTC-2024-25/assets/59022059/f1a4b1c2-c1e5-4ff5-bed2-e9e372a59c57">
+
+The tests should now be run. If you need to do this again, you can select the newly-created configuration on the top of the screen and click the run button. (Make sure you switch back to "TeamCode" when you push code to the robot!)
+
+<img width="1552" src="https://github.com/BotsBurgh/BOTSBURGH-FTC-2024-25/assets/59022059/3a55dfde-8162-455a-b8cf-07c7161aca03">
+
 ## Running the code on the robot
 
 **TODO**

@@ -121,3 +121,34 @@ return y.toDual()
 ```
 
 Finally, we calculate the third derivative $tan'''^{-1}(x) = \frac{6x^2 - 2}{(x^2 + 1)^3}$ and use both the sum and product rules to find $y''' \leftarrow tan'''^{-1}(x) \cdot x' + tan''^{-1}(x) \cdot x'' + tan''^{-1}(x) \cdot x'' + tan'^{-1}(x) \cdot x'''$.
+
+And just like that, we did it! We created a working dual number function, which finished looks like this:
+
+```kotlin
+fun <Param> DualNum<Param>.atan(): DualNum<Param> {
+    val x = this.values().toDoubleArray()
+    val y = DoubleArray(x.size)
+
+    if (y.isEmpty()) return y.toDual()
+
+    // Constant value
+    y[0] = kotlin.math.atan(x[0])
+    if (y.size == 1) return y.toDual()
+
+    // First derivative
+    val firstDeriv = 1 / (x[0].squared() + 1)
+    y[1] = firstDeriv * x[1]
+    if (y.size == 2) return y.toDual()
+
+    // Second derivative
+    val secondDeriv = (-2 * x[0]) / (x[0].squared() + 1).squared()
+    y[2] = secondDeriv * x[1] + firstDeriv * x[2]
+    if (y.size == 3) return y.toDual()
+
+    // Third derivative
+    val thirdDeriv = (6 * x[0].squared() - 2) / (x[0].squared() + 1).cubed()
+    y[3] = thirdDeriv * x[1] + secondDeriv * x[2] + secondDeriv * x[2] + firstDeriv * x[3]
+
+    return y.toDual()
+}
+```

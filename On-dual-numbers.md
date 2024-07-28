@@ -82,7 +82,7 @@ To begin, let's implement an [extension function](https://kotlinlang.org/docs/ex
 val x = this.values().toDoubleArray()
 val y = DoubleArray(x.size)
 
-if (y.isEmpty()) return y.toDual()
+if (y.isEmpty()) return DualNum(y)
 ```
 
 Next, we define our input `x` and output `y` variables. They are both arrays of `Double`s of the same length, and `y` will eventually be returned as a `DualNum`. Note that `DualNum`s can have a size between 0 and 4, so there will be occasional `if` statements returning early if all required numbers have been calculated.
@@ -90,7 +90,7 @@ Next, we define our input `x` and output `y` variables. They are both arrays of 
 ```kotlin
 y[0] = kotlin.math.atan(x[0])
 
-if (y.size == 1) return y.toDual()
+if (y.size == 1) return DualNum(y)
 ```
 
 And now we make our first calculation: a simple $y \leftarrow tan^{-1}(x)$.
@@ -99,7 +99,7 @@ And now we make our first calculation: a simple $y \leftarrow tan^{-1}(x)$.
 val firstDeriv = 1 / (x[0].squared() + 1)
 y[1] = firstDeriv * x[1]
 
-if (y.size == 2) return y.toDual()
+if (y.size == 2) return DualNum(y)
 ```
 
 Now we calculate the first derivative $tan'^{-1}(x) = \frac{1}{x^2 + 1}$, then use the chain rule to find $y' \leftarrow tan'^{-1}(x) \cdot x'$.
@@ -108,7 +108,7 @@ Now we calculate the first derivative $tan'^{-1}(x) = \frac{1}{x^2 + 1}$, then u
 val secondDeriv = (-2 * x[0]) / (x[0].squared() + 1).squared()
 y[2] = secondDeriv * x[1] + firstDeriv * x[2]
 
-if (y.size == 3) return y.toDual()
+if (y.size == 3) return DualNum(y)
 ```
 
 Next, we calculate the second derivative $tan''^{-1}(x) = \frac{-2x}{(x^2 + 1)^2}$ and use the product rule to find $y'' \leftarrow tan''^{-1}(x) \cdot x' + tan'^{-1}(x) \cdot x''$.
@@ -117,7 +117,7 @@ Next, we calculate the second derivative $tan''^{-1}(x) = \frac{-2x}{(x^2 + 1)^2
 val thirdDeriv = (6 * x[0].squared() - 2) / (x[0].squared() + 1).cubed()
 y[3] = thirdDeriv * x[1] + secondDeriv * x[2] + secondDeriv * x[2] + firstDeriv * x[3]
 
-return y.toDual()
+return DualNum(y)
 ```
 
 Finally, we calculate the third derivative $tan'''^{-1}(x) = \frac{6x^2 - 2}{(x^2 + 1)^3}$ and use both the sum and product rules to find $y''' \leftarrow tan'''^{-1}(x) \cdot x' + tan''^{-1}(x) \cdot x'' + tan''^{-1}(x) \cdot x'' + tan'^{-1}(x) \cdot x'''$.
@@ -129,26 +129,26 @@ fun <Param> DualNum<Param>.atan(): DualNum<Param> {
     val x = this.values().toDoubleArray()
     val y = DoubleArray(x.size)
 
-    if (y.isEmpty()) return y.toDual()
+    if (y.isEmpty()) return DualNum(y)
 
     // Constant value
     y[0] = kotlin.math.atan(x[0])
-    if (y.size == 1) return y.toDual()
+    if (y.size == 1) return DualNum(y)
 
     // First derivative
     val firstDeriv = 1 / (x[0].squared() + 1)
     y[1] = firstDeriv * x[1]
-    if (y.size == 2) return y.toDual()
+    if (y.size == 2) return DualNum(y)
 
     // Second derivative
     val secondDeriv = (-2 * x[0]) / (x[0].squared() + 1).squared()
     y[2] = secondDeriv * x[1] + firstDeriv * x[2]
-    if (y.size == 3) return y.toDual()
+    if (y.size == 3) return DualNum(y)
 
     // Third derivative
     val thirdDeriv = (6 * x[0].squared() - 2) / (x[0].squared() + 1).cubed()
     y[3] = thirdDeriv * x[1] + secondDeriv * x[2] + secondDeriv * x[2] + firstDeriv * x[3]
 
-    return y.toDual()
+    return DualNum(y)
 }
 ```

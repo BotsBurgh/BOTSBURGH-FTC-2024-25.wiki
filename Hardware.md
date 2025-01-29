@@ -1,0 +1,1 @@
+This is the specification on different hardware components, their names, their types, and their function.

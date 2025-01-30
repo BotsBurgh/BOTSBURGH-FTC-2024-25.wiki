@@ -2,7 +2,6 @@
 
 * ### [Encoders](Encoders)
 * ### [On dual numbers](https://github.com/BotsBurgh/BOTSBURGH-FTC-2024-25/wiki/On-dual-numbers)
-* ### [Autonomous Kiwi Movement](AutonomousKiwiMovement)
 
 # Github
 

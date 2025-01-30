@@ -5,6 +5,5 @@
 * ### [On dual numbers](https://github.com/BotsBurgh/BOTSBURGH-FTC-2024-25/wiki/On-dual-numbers)
 
 # Specification
-* ### [Hardware](Hardware) 
-* ### [Wiring](Wiring) 
+* ### [Hardware](Hardware)  
 * ### [GamePad](GamePad) 

@@ -11,6 +11,8 @@ This is the gamepad specification for driving the robot in [TeleOpMain](https://
 | Lift Kill          | X+Y            |
 | Overclock Speed    | A              |
 | Revert Speed       | B              |
+| Calibrate SparkFun IMU| Up          |
+| Reset SparkFun IMU | Down           |
 
 ### Gamepad 2
 

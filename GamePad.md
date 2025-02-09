@@ -9,6 +9,8 @@ This is the gamepad specification for driving the robot in [TeleOpMain](https://
 | Lift Up            | Left Trigger   |
 | Lift Down          | Right Trigger  |
 | Lift Kill          | X+Y            |
+| Overclock Speed    | A              |
+| Revert Speed       | B              |
 
 ### Gamepad 2
 
